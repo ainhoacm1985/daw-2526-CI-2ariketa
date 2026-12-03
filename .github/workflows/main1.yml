@@ -1,0 +1,23 @@
+name: 2ariketa
+on: 
+  push:
+    branches: [ "main" ]
+jobs:
+  paso1:
+   runs-on: ubuntu-latest
+   steps:
+   - name: descargar codigo
+     uses: actions/checkout@v4
+   - name: php instalatu
+     uses: shivammathur/setup-php@v2
+     with:
+       php-version: '8.1' # Instalar PHP 8.1 (ajusta según versión requerida)
+       extensions: mbstring, dom # Ejemplo: extensiones necesarias, separadas por coma
+   - name: instalar composer
+     run: composer install
+   - name: ejecutar pruebas php
+     run: vendor/bin/phpunit
+   - name: mensaje final
+     run: echo "flujo correcto"
+
+  
